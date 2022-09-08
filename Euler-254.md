@@ -12,3 +12,4 @@ So far a brute force attempt stops being feasible at i = 47.
          * Can try to find all the combinations of digits for a sum
          * But this space is really large.
 * Have to deal with duplicates blowing up the call stack.
+    * Saves the map though.
