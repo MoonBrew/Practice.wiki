@@ -13,3 +13,5 @@ So far a brute force attempt stops being feasible at i = 47.
          * But this space is really large.
 * Have to deal with duplicates blowing up the call stack.
     * Saves the map though.
+
+I wasn't really convinced about test-first type of development until recently. The argument that convinced me was that for any good program you will always come back to it and there is a high chance you will want to modify it or fix a bug. Both of this means the code has to be readable the first time it is written. My current way of coding was no way readable and I experienced this first hand when I can back to this code.
