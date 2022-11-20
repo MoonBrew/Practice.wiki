@@ -1,7 +1,8 @@
-### Problem from
+### Source
 * https://www.hackerrank.com/contests/projecteuler/challenges/euler254/problem?isFullScreen=true
 * https://projecteuler.net/problem=254
 
+### Progress
 So far a brute force attempt stops being feasible at i = 47.
 
 * Added optimizations such as a map for repeated combinations.
@@ -14,4 +15,5 @@ So far a brute force attempt stops being feasible at i = 47.
 * Have to deal with duplicates blowing up the call stack.
     * Saves the map though.
 
-I wasn't really convinced about test-first type of development until recently. The argument that convinced me was that for any good program you will always come back to it and there is a high chance you will want to modify it or fix a bug. Both of this means the code has to be readable the first time it is written. My current way of coding was no way readable and I experienced this first hand when I can back to this code.
+### Thoughts
+I wasn't really convinced about test-first type of development until recently. The argument that convinced me was that for any good program you will always come back to it and there is a high chance you will want to modify it or fix a bug. Both of thesse mean that the code has to be readable the first time it is written. My current way of coding in no way resulted in readable code and I experienced the drawbacks of this first hand when I can back to this code.
