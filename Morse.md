@@ -32,3 +32,11 @@ false,"The wizard quickly jinxed the gnomes before they vaporized."
 > CONSTRAINTS
 >
 > 0 < nrCharacters <= 100 000
+
+## Thoughts
+### Realised that the question does not mention of spaces other than those in between...
+I Was trying to figure out Example 3 in MorseTest at the same time dealing with trailing and starting spaces in my head.
+
+I was stuck.
+
+The `trim()` came in because my initial code had a single trailing space. With it also came the idea of also dealing with beginning and ending spaces. Now that I have realised that these don't matter. I can consider options without `trim()`, some of which might be more intuitive.
