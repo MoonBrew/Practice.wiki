@@ -1,6 +1,3 @@
-
-# Morse conversion from Hackajob
-
 > Today's challenge is about English.
 >
 > We want you to write a program that converts Morse code to English text and English text to Morse code. You can choose your favourite programming language to solve the challenge. 
