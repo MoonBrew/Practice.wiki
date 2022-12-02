@@ -42,19 +42,57 @@ The map populating [code](https://github.com/MoonBrew/Practice/blob/6f1a0be885e9
 
 
 
-## Thoughts
-### Realised that the question does not mention of spaces other than those in between...
-I Was trying to figure out Example 3 in MorseTest at the same time dealing with trailing and starting spaces in my head.
-
+### Thoughts
+##### Realised that the question does not mention of spaces other than those in between...
+I was trying to figure out solving in-between spaces at the same time dealing with trailing and starting spaces in my head.
 I was stuck.
+This was not needed though. I was adding trim() without thinking if I needing it.
+The `trim()` came in because my initial code had a single trailing space. With it also came the idea of also dealing with beginning and ending spaces. Now that I have realised that these don't matter, I can consider options without `trim()`, some of which might be more intuitive.
 
-The `trim()` came in because my initial code had a single trailing space. With it also came the idea of also dealing with beginning and ending spaces. Now that I have realised that these don't matter. I can consider options without `trim()`, some of which might be more intuitive.
+##### I spent way more time...
+... than 1 hour 30 minutes which was alloted. I need to learn to be faster.
+I couldn't use the editor they wanted me to use. I had to use my own eclipse.
 
-## Unrelated thoughts
-### Emacs
-I took more than the normal time to create the map populating [code](https://github.com/MoonBrew/Practice/blob/6f1a0be885e939727b6d8431e0493ff3156c60df/src/Morse.java#L36). I assume Emacs/Vim or even Bash would have faster solutions than what I cooked up in Notepad++.
+##### The simplest approach...
+... is not what comes to mind immediately through. I wanted to deal with spaces separately. But the simples approach needed the trim at end for removing the extra end space that got added.
+It felt less intuitive.
+And even more intuitive would be to use the map to handle spaces, for a space with 3 spaces. But then a space shouldn't be added after converting a space
 
-Then when it came to a selecting a Markdown editor, I found out the eclipse one was much better instead of the Emacs options.
+
+##### So `split()`...
+It became pretty clear quickly that `split()` won't make the job simple for converting multiple spaces in Morse to English. This is due to the special conditions of handling space.
+Yet it did make the English to Morse conversion really simple.
+
+Thinking further, two different `split()` could easily solve this, one for space and another one for the letters. But that would mean two passes. Maybe in a language like Python this feels more straightforward as it hides the details. In Java, where you are aware of more details, it feels better to be able to do it in a single pass.
+
+##### When using a single pass...
+... and converting from Morse to English, as I encounter a " " (single space ) or "\ \ \ " (triple space), that is considered an end of a letter/word. Easy to use that as the delimiter. But for "      " (six spaces), this should be converted into "  " (two spaces). Each "   " (three spaces) should be a converted to a " " (single space). The delimiter is not the same for spaces conversion. Sometimes its a non-space and sometimes it is a space. Another example is ".   ." (three spaces delimited by non-space).
+
+##### I am stuck again...
+... with the spaces for Morse to English conversion. Multiple scenarios were circling in my mind leading me on an a endless thought cycle. Again what helped me was writing down the examples:
+- 1 space - is a delimiter for letters -> no space but convert collected symbols to a letter
+- 2 space - should give error
+- 3 space - should be a single space between words
+- 5 space - should give error
+- 6 space - should be a double space between words.
+How to organize these?
+Clearly all other cases also mean the first case. But I shouldn't be follow the first scenario for every space I encounter. 
+The delimiter for a space group is a non-space (can't be end of string because of below).
+
+Also was thinking of spaces at beginning and end. But the question doesn't mention those so I skipped those. The above examples are for inbetween letters and words.
+
+### Final thoughts
+
+The final solution is much simpler. The incremental approach and being close to examples helped skip unneeded complex thought lines. The solution seems just enough and required just enough work.
+
+The tests give a sense of confidence. Prevents need to double check. Could the sense of confidence be false? This happened when i used the `trim()`. The previous code added 3 spaces without me even noticing: 1 after the letter, then a space for space with 1 more after this (space) letter
+
+
+### Unrelated thoughts
+#### Emacs
+I took more than the normal time to create the map populating [code](https://github.com/MoonBrew/Practice/blob/6f1a0be885e939727b6d8431e0493ff3156c60df/src/Morse.java#L36). I assume Emacs/Vim or even Bash would have faster solutions than what I cooked up in NotePad++.
+
+Then when it came to a selecting a MarkDown editor, I found out the eclipse one was much better instead of the Emacs options.
 
 Makes you reconsider if learning something like Emacs would be beneficial.
 
