@@ -31,6 +31,9 @@ false,"The wizard quickly jinxed the gnomes before they vaporized."
 >
 > 0 < nrCharacters <= 100 000
 
+### Answer
+The answer is [here](https://github.com/MoonBrew/Practice/tree/master/src/Morse).
+
 The symbols are obtained from [here](https://math.hws.edu/eck/cs225/s03/code.txt).
 In the given example "…" (3 grouped dots) had to be converted to "..." (3 separate dots). Never knew there was a character like "…".
 The map populating [code](https://github.com/MoonBrew/Practice/blob/6f1a0be885e939727b6d8431e0493ff3156c60df/src/Morse.java#L36) was generated using regular expressions in Notepad++
